@@ -7,7 +7,6 @@ int main(void) {
 #endif
 
     init(); // execute code
-
     pinMode(LED_BUILTIN, OUTPUT);
     while (1) {
         digitalWrite(LED_BUILTIN, HIGH);
@@ -16,3 +15,8 @@ int main(void) {
         delay(500);
     }
 }
+
+//
+//  branch: flashing-led
+//  This Branch is Purely to confirm its separation from other significant branches
+//
