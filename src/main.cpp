@@ -1,10 +1,10 @@
 #include <Arduino.h>
 #include <Servo.h>
 
-#define B1MASK 1<<0
-#define B2MASK 1<<1
-#define B3MASK 1<<2
-#define B4MASK 1<<3
+#define B1MASK (1<<0)
+#define B2MASK (1<<1)
+#define B3MASK (1<<2)
+#define B4MASK (1<<3)
 
 HardwareTimer timer; // Research usage on github
 Servo sev;
@@ -75,11 +75,14 @@ void loop() {
     }
     if ((btnPressFlags & B2MASK) != 0) {
      // btn 2 logic - set to 45deg
+        btnPressFlags &= ~B2MASK;
     }
     if ((btnPressFlags & B3MASK) != 0) {
      // btn 3 logic - set to 90deg
+        btnPressFlags &= ~B3MASK;
     }
     if ((btnPressFlags & B4MASK) != 0) {
      // btn 4 logic - set to 135deg
+        btnPressFlags &= ~B4MASK;
     }
 }
