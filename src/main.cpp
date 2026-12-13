@@ -25,7 +25,7 @@ static void Thread2(void* arg) {
   // xSemaphoreGive(sem);
   // vTaskDelay((200L * configTICK_RATE_HZ) / 1000L);
 }
-//------------------------------------------------------------------------------
+//==================================================================================
 void setup() {
   portBASE_TYPE s1, s2;
   Serial.begin(115200);
