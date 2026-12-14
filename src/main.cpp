@@ -6,10 +6,10 @@
 #define B3MASK (1<<2)
 #define B4MASK (1<<3)
 
-HardwareTimer timer; // Research usage on github
+HardwareTimer timer;    // Research usage on github
 Servo sev;
-uint8_t btnPressFlags; // [other1,other2,other3,builtInBtn] | [3:0]
-int angle=0;
+uint8_t btnPressFlags;  // [other1,other2,other3,builtInBtn] | [3:0]
+uint16_t angle=0;
 
 void onBoardButtonPress() {
     btnPressFlags |= B1MASK;
@@ -48,7 +48,8 @@ void analogDialLevelEmmit() {
     int sample = analogRead(A0); // analogueRead only produces 12bit output
     float ratio = sample / 1023.0f; // e.g. 0.758f
     String msg = String(F("Dial: ")) + 180*ratio + F("°");
-    Serial.print(msg);
+    delay(50);
+    Serial.println(msg);
     sev.write(180*ratio);
 }
 
@@ -64,7 +65,6 @@ void setup() {
 void loop() {
 
     analogDialLevelEmmit(); // initialisation code "build with dial analogue or discrete, or with buttons"
-
     if ((btnPressFlags & B1MASK) != 0) {
      // builtIn btn logic
         btnPressFlags &= ~B1MASK; // semaphore like logic (flag is there?) remove and run once
@@ -85,4 +85,6 @@ void loop() {
      // btn 4 logic - set to 135deg
         btnPressFlags &= ~B4MASK;
     }
+
+    Serial.flush();
 }
