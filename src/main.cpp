@@ -21,34 +21,12 @@
 #include <Arduino.h>
 #include <LogicBlock.h>
 
-std::vector<DigitalPin>
-    lb1Inputs  = {D0,D1,D2},    // 3x Inputs
-    lb1Outputs = {D3};          // 1x Outputs
-LogicBlock lb1(lb1Inputs, lb1Outputs);  // 3x1 logic block wrapper
-
-bool lb1Logic() {
-    // read input states
-    // pin0 = lb1Inputs.get(pin D0)
-    // pin1 = lb1Inputs.get(pin D1)
-    // pin2 = lb1Inputs.get(pin D2)
-
-    // run logic and functional coordination
-    // logic D3 = !D0 & !D1 & !D2
-    // provide ending states
-
-}
+LogicBlock lb1({D0,D1,D2}, {D3});  // 3x1 logic block wrapper
+LogicBlock lb2({D1,D4}, {D2});  // 3x1 logic block wrapper
+LogicBlock lb3({D5,D6,D7}, {D3});  // 3x1 logic block wrapper
 
 void setup() {
-    // lb1.apply(lg1Logic);     sets the logic block you wanna apply logic with
-    // lb1.run();               instantiates logic at a specific programme moment
-    /*
-     * e.g
-     *  if(somthing){
-     *      lb1.run()
-     *      lb1.readPin(D2) -> futher implementation to be made.
-     *  }
-     *
-    */
+    lb1.run( ignoreBitOne );
 }
 
 void loop() {}
