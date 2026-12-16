@@ -19,6 +19,7 @@
 ===============================================================================
 */
 #include <Arduino.h>
+#include <MCUDebugger.h>
 #include <LogicBlock.h>
 
 LogicBlock lb1({D0,D1,D2}, {D3});  // 3x1 logic block wrapper

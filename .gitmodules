@@ -1,0 +1,6 @@
+[submodule "MCUDebugger"]
+	path = lib/MCUDebugger
+	url = https://github.com/Axledude/MCUDebugger.git
+[submodule "LogicBlock"]
+	path = lib/LogicBlock
+	url = https://github.com/Axledude/LogicBlock.git
