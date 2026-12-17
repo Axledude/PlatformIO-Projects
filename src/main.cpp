@@ -1,5 +1,6 @@
-/*
-===============================================================================
+
+////================================================================================================================////
+/**
  * @author  Axledude 15/12/2026
  * @brief   This branch includes levels of knowledge progessing around
  *          platformIOs library-LDF system and more extensive use of
@@ -16,32 +17,43 @@
  *          Fourths: implementation of the display logic
  *              focuses - minimal pin usage, optimal code size/logic for
  *              my nucleo board, etc
-===============================================================================
 */
+////================================================================================================================////
+
 #include <Arduino.h>
 #include "main.h"
 
-LogicBlock<DigitalSignals, DigitalSignals> sevenSegDisplayDigital({D0,D1,D2,D3}, {D4/*A*/,D5/*B*/,D6/*C*/,D7/*D*/,D8/*E*/,D9/*F*/,D10/*G*/});   // 1x7 logic block wrapper
-LogicBlock<AnalogSignals,  DigitalSignals> sevenSegDisplayAnalog({A5}, {D4/*A*/,D5/*B*/,D6/*C*/,D7/*D*/,D8/*E*/,D9/*F*/,D10/*G*/});   // 1x7 logic block wrapper
-LogicBlock<DigitalSignals, DigitalSignals> lb1({D0}, {D1, D2});   // 1x2 logic block wrapper
-
-void setup() {
-    Serial.begin(115200);
-    for (int i=0; i<100; ++i) { // iterates every case
-        sevenSegDisplayDigital.readInputs();
-        sevenSegDisplayDigital.writeOutputs();
-        Serial.println("=================");
-        Serial.println(sevenSegDisplayDigital.getInputStates(), BIN);
-        Serial.println("=================");
-        Serial.println(sevenSegDisplayAnalog.getOutputStates(), BIN);
-        sevenSegDisplayDigital.sampleRun( binToSevenLED );
-        delay(100);
-    }
-}
+void setup() {}
 
 void loop() {
-    // will check and run the switch case statement above depending the digital inputs that are detected
-    // for (DigitalPin pin : sevenSegDisplay.getInputPins())
-    //     digitalWrite(pin, HIGH);
-    // sevenSegDisplay.run( binToSevenLED );
+    noInterrupts();
+    uint16_t pending = flags;
+    flags = 0;
+    interrupts();
+
+    if (pending & BITMASK(1)) {
+        pending &= ~BITMASK(1);
+        // run this
+
+    }if(pending & BITMASK(2)) {
+        pending &= ~BITMASK(2);
+        // run this
+
+    }if(pending & BITMASK(3)) {
+        pending &= ~BITMASK(3);
+        // run this
+
+    }if(pending & BITMASK(4)) {
+        pending &= ~BITMASK(4);
+        // run this
+
+    }if(pending & BITMASK(5)) {
+        pending &= ~BITMASK(5);
+        // run this
+
+    }if(pending & BITMASK(6)) {
+        pending &= ~BITMASK(6);
+        // run this
+
+    }
 }
