@@ -19,35 +19,7 @@
 ===============================================================================
 */
 #include <Arduino.h>
-#include <CircuitSolver.h>
-#include <LogicBlock.h>
-
-BoolString constant(BoolString inp) {
-    return 0x3F;
-}
-BoolString binToSevenLED(BoolString inp) {
-    BoolString sevenLED =0;
-    switch (inp) {
-        case 0: sevenLED = 0x3F; break;
-        case 1: sevenLED = 0x30; break;
-        case 2: sevenLED = 0x5B; break;
-        case 3: sevenLED = 0x4F; break;
-        case 4: sevenLED = 0x66; break;
-        case 5: sevenLED = 0x6D; break;
-        case 6: sevenLED = 0x7D; break;
-        case 7: sevenLED = 0x07; break;
-        case 8: sevenLED = 0x7F; break;
-        case 9: sevenLED = 0x6F; break;
-        default: ;
-    }
-    return sevenLED;
-}
-BoolString analogueWiperLevel(ExtendedBoolString anlgSignals) { // unused field input because its sensor driven
-    analogReadResolution(BOOLSTRING_BIT_SIZE); // reading in scale to the BoolString data size
-        // default BoolString = 8bit res -> 256u
-    BoolString outp = binToSevenLED( (BoolString) analogRead(A5) / 25.6F );
-    return outp;
-}
+#include "main.h"
 
 LogicBlock<DigitalSignals, DigitalSignals> sevenSegDisplayDigital({D0,D1,D2,D3}, {D4/*A*/,D5/*B*/,D6/*C*/,D7/*D*/,D8/*E*/,D9/*F*/,D10/*G*/});   // 1x7 logic block wrapper
 LogicBlock<AnalogSignals,  DigitalSignals> sevenSegDisplayAnalog({A5}, {D4/*A*/,D5/*B*/,D6/*C*/,D7/*D*/,D8/*E*/,D9/*F*/,D10/*G*/});   // 1x7 logic block wrapper
