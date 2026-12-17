@@ -4,3 +4,6 @@
 [submodule "LogicBlock"]
 	path = lib/LogicBlock
 	url = https://github.com/Axledude/LogicBlock.git
+[submodule "CircuitSolver"]
+	path = lib/CircuitSolver
+	url = https://github.com/Axledude/CircuitSolver.git

@@ -19,6 +19,7 @@
 ===============================================================================
 */
 #include <Arduino.h>
+#include <CircuitSolver.h>
 #include <LogicBlock.h>
 
 BoolString constant(BoolString inp) {
@@ -55,11 +56,13 @@ LogicBlock<DigitalSignals, DigitalSignals> lb1({D0}, {D1, D2});   // 1x2 logic b
 void setup() {
     Serial.begin(115200);
     for (int i=0; i<100; ++i) { // iterates every case
+        sevenSegDisplayDigital.readInputs();
+        sevenSegDisplayDigital.writeOutputs();
         Serial.println("=================");
         Serial.println(sevenSegDisplayDigital.getInputStates(), BIN);
         Serial.println("=================");
         Serial.println(sevenSegDisplayAnalog.getOutputStates(), BIN);
-        sevenSegDisplayDigital.run( binToSevenLED );
+        sevenSegDisplayDigital.sampleRun( binToSevenLED );
         delay(100);
     }
 }
