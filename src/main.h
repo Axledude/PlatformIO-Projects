@@ -7,11 +7,7 @@
 
 inline volatile uint16_t flags =0;
 // [0000|0000|0000|{0000}]
-inline void bitTask0() {flags |= BITMASK(0);}
-inline void bitTask1() {flags |= BITMASK(1);}
-inline void bitTask2() {flags |= BITMASK(2);}
-inline void bitTask3() {flags |= BITMASK(3);}
-inline void bitTask4() {flags |= BITMASK(4);}
+inline void bitTaskN(uint8_t n) {flags |= BITMASK(n);}
 
 inline DigitalSignals constant0(DigitalSignals inp) {return 0x3F;}
 inline DigitalSignals constant1(DigitalSignals inp) {return 0x06;}

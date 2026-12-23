@@ -28,8 +28,23 @@ LogicBlock<DigitalSignals, DigitalSignals>
 
 void setup() {
     Serial.begin(115200);
-    for (auto pin : {D7, D8, D9})
-        attachInterrupt(digitalPinToInterrupt(pin), bitTask1, CHANGE);
+    // asign interupts with all pins to recognise input change
+    const vector<Pin> pins = ssdDig.getInputPins();
+    for (uint8_t i=0; i<pins.size(); ++i) {
+        // [i] stores this pin's bit number inside its own callback
+        attachInterrupt(digitalPinToInterrupt(pins[i]), [i]() { bitTaskN(i); }, CHANGE);
+    }
+
+    Serial.println("Interrupts assigned");
+    Serial.println("Num of pins: " + String(pins.size()));
+    delay(1000);
+    Serial.println("3... ");
+    delay(500);
+    Serial.println("2... ");
+    delay(500);
+    Serial.println("1... ");
+    delay(500);
+    Serial.println("Go!");
 }
 
 void loop() {
@@ -47,9 +62,7 @@ void loop() {
 
         ssdDig.sampleRun(binToSevenLED);
 
-        bool d7 = digitalRead(D7);bool d8 = digitalRead(D8);bool d9 = digitalRead(D9);bool d10 = digitalRead(D10);
         Serial.println("SegDisplay:");
-        Serial.print("    ");Serial.print(d10);Serial.print(d9);Serial.print(d8);Serial.println(d7);
         Serial.print("    0b");Serial.println(ssdDig.getInputStates(), BIN);
         Serial.print("    0b");Serial.println(ssdDig.getOutputStates(), BIN);
         Serial.println("===================================================================");
