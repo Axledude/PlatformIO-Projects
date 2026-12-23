@@ -31,29 +31,30 @@ void loop() {
     flags = 0;
     interrupts();
 
-    if (pending & BITMASK(1)) {
-        pending &= ~BITMASK(1);
-        // run this
+if (pending & BITMASK(1)) {
+pending &= ~BITMASK(1);
+// run this
 
-    }if(pending & BITMASK(2)) {
-        pending &= ~BITMASK(2);
-        // run this
+}if(pending & BITMASK(2)) {
+pending &= ~BITMASK(2);
+// run this
 
-    }if(pending & BITMASK(3)) {
-        pending &= ~BITMASK(3);
-        // run this
+}if(pending & BITMASK(3)) {
+pending &= ~BITMASK(3);
+// run this
 
-    }if(pending & BITMASK(4)) {
-        pending &= ~BITMASK(4);
-        // run this
+}if(pending & BITMASK(4)) {
+pending &= ~BITMASK(4);
+// run this
 
-    }if(pending & BITMASK(5)) {
-        pending &= ~BITMASK(5);
-        // run this
+}if(pending & BITMASK(5)) {
+pending &= ~BITMASK(5);
+// run this
 
-    }if(pending & BITMASK(6)) {
-        pending &= ~BITMASK(6);
-        // run this
+}if(pending & BITMASK(6)) {
+pending &= ~BITMASK(6);
+// run this
 
-    }
+}
+
 }
