@@ -9,17 +9,7 @@ inline volatile uint16_t flags =0;
 // [0000|0000|0000|{0000}]
 inline void bitTaskN(uint8_t n) {flags |= BITMASK(n);}
 
-inline DigitalSignals constant0(DigitalSignals inp) {return 0x3F;}
-inline DigitalSignals constant1(DigitalSignals inp) {return 0x06;}
-inline DigitalSignals constant2(DigitalSignals inp) {return 0x5B;}
-inline DigitalSignals constant3(DigitalSignals inp) {return 0x4F;}
-inline DigitalSignals constant4(DigitalSignals inp) {return 0x66;}
-inline DigitalSignals constant5(DigitalSignals inp) {return 0x6D;}
-inline DigitalSignals constant6(DigitalSignals inp) {return 0x7D;}
-inline DigitalSignals constant7(DigitalSignals inp) {return 0x07;}
-inline DigitalSignals constant8(DigitalSignals inp) {return 0x7F;}
-inline DigitalSignals constant9(DigitalSignals inp) {return 0x6F;}
-
+// LogicBlock ssdDig
 inline DigitalSignals binToSevenLED(DigitalSignals inp) {
     BoolString sevenLED =0;
     switch (inp) {
@@ -37,12 +27,27 @@ inline DigitalSignals binToSevenLED(DigitalSignals inp) {
     }
     return sevenLED;
 }
-DigitalSignals analogueWiperLevel(AnalogSignals anlgSignals) { // unused field input because its sensor driven
-    analogReadResolution(BOOLSTRING_BIT_SIZE); // reading in scale to the BoolString data size
+inline DigitalSignals constant0(DigitalSignals inp) {return binToSevenLED(0);}
+inline DigitalSignals constant1(DigitalSignals inp) {return binToSevenLED(1);}
+inline DigitalSignals constant2(DigitalSignals inp) {return binToSevenLED(2);}
+inline DigitalSignals constant3(DigitalSignals inp) {return binToSevenLED(3);}
+inline DigitalSignals constant4(DigitalSignals inp) {return binToSevenLED(4);}
+inline DigitalSignals constant5(DigitalSignals inp) {return binToSevenLED(5);}
+inline DigitalSignals constant6(DigitalSignals inp) {return binToSevenLED(6);}
+inline DigitalSignals constant7(DigitalSignals inp) {return binToSevenLED(7);}
+inline DigitalSignals constant8(DigitalSignals inp) {return binToSevenLED(8);}
+inline DigitalSignals constant9(DigitalSignals inp) {return binToSevenLED(9);}
+
+// LogicBlock wiperOutputs
+inline DigitalSignals anaWiperToTen(AnalogSignals anlgSignals) { // unused field input because its sensor driven
     // default BoolString = 8bit res -> 256u
-    BoolString num = anlgSignals[1] / 25.6F;
-    BoolString outp = binToSevenLED( num );
-    return outp;
+    return (anlgSignals[0] * (11/256));
+}
+
+// LogicBlock ssdAna
+inline DigitalSignals anaWiperToSevenLED(AnalogSignals anlgSignals) { // unused field input because its sensor driven
+    // default BoolString = 8bit res -> 256u
+    return (anlgSignals[0] * (11/256));
 }
 
 #endif //PLATFORMIO_PROJECTS_MAIN_H

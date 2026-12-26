@@ -25,26 +25,31 @@
 
 LogicBlock<DigitalSignals, DigitalSignals>
     ssdDig({D7,D8,D9,D10},{D0,D1,D2,D3,D4,D5,D6});
+LogicBlock<AnalogSignals, DigitalSignals>
+    ssdAna({A0},{D0,D1,D2,D3,D4,D5,D6}),
+    wiperOutputs({A0},{D7,D8,D9,D10});
 
 void setup() {
     Serial.begin(115200);
     // asign interupts with all pins to recognise input change
-    const vector<Pin> pins = ssdDig.getInputPins();
-    for (uint8_t i=0; i<pins.size(); ++i) {
+    /*
+    /**/
+    const vector<Pin> segmentPins = ssdDig.getInputPins();
+    /*
+    for (uint8_t i=0; i<segmentPins.size(); ++i) {
         // [i] stores this pin's bit number inside its own callback
-        attachInterrupt(digitalPinToInterrupt(pins[i]), [i]() { bitTaskN(i); }, CHANGE);
+        attachInterrupt(digitalPinToInterrupt(segmentPins[i]), [i]() { bitTaskN(i); }, CHANGE);
     }
+    /**/
+    const vector<Pin> wiperPin = wiperOutputs.getInputPins();
+    /*
+    auto i = 1;
+    attachInterrupt(segmentPins[i], [i]{bitTaskN(i);} , CHANGE);
+    /**/
 
     Serial.println("Interrupts assigned");
-    Serial.println("Num of pins: " + String(pins.size()));
+    Serial.println("Num of pins: " + String(segmentPins.size()) + " " + String(wiperPin.size()));
     delay(1000);
-    Serial.println("3... ");
-    delay(500);
-    Serial.println("2... ");
-    delay(500);
-    Serial.println("1... ");
-    delay(500);
-    Serial.println("Go!");
 }
 
 void loop() {
@@ -53,6 +58,17 @@ void loop() {
     flags = 0;
     interrupts();
 
+    bitTaskN(1);
+    wiperOutputs.sampleRun( anaWiperToTen );
+
+/* blocking bit0 */
+pending &= ~BITMASK(0); /**/
+if (pending & BITMASK(0)) {
+pending &= ~BITMASK(0);
+    // run this
+    Serial.println("==========================BIT0FLIPPED!=============================");
+
+    // Manual Digital asignment to 0-10 segment display
     for (size_t i=0; i<=10; i++) {
         pinMode(D7, (i & BITMASK(0)) ? INPUT_PULLUP : INPUT_PULLDOWN);
         pinMode(D8, (i & BITMASK(1)) ? INPUT_PULLUP : INPUT_PULLDOWN);
@@ -69,56 +85,57 @@ void loop() {
         delay(500);
     }
 
-if (pending & BITMASK(0)) {
-pending &= ~BITMASK(0);
-    // run this
-    Serial.println("===================================================================");
-    Serial.println("==========================BIT0FLIPPED!=============================");
-    Serial.println("===================================================================");
-
-
-
+/* blocking bit1
+pending &= ~BITMASK(1); /**/
 }if (pending & BITMASK(1)) {
-pending &= ~BITMASK(1);
+pending &= ~BITMASK(1);delay(1000);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT1FLIPPED!=============================");
-    Serial.println("===================================================================");
 
+    // Analog var resistor wiper to 1-10 val seg display
+    wiperOutputs.sampleRun( anaWiperToTen );
+    ssdDig.sampleRun( binToSevenLED );
+    wiperOutputs.readInputs();
+    Serial.println("Wiper Level:");
+    Serial.print("   a. 0b");Serial.print(wiperOutputs.getInputStates()[1], BIN);
+    Serial.print("   b. 0b");for (BoolString val : wiperOutputs.getInputPins()) {Serial.print(wiperOutputs.getInputStates()[val], BIN);}
+    Serial.print("   c. 0b");Serial.println(wiperOutputs.getOutputStates(), BIN);
+    // ssdAna.sampleRun( anaWiperToSevenLED );
+
+/* blocking bit2
+pending &= ~BITMASK(2); /**/
 }if(pending & BITMASK(2)) {
-pending &= ~BITMASK(2);
+pending &= ~BITMASK(2);delay(200);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT2FLIPPED!=============================");
-    Serial.println("===================================================================");
 
+/* blocking bit3
+pending &= ~BITMASK(3); /**/
 }if(pending & BITMASK(3)) {
-pending &= ~BITMASK(3);
+pending &= ~BITMASK(3);delay(200);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT3FLIPPED!=============================");
-    Serial.println("===================================================================");
 
+/* blocking bit4
+pending &= ~BITMASK(4); /**/
 }if(pending & BITMASK(4)) {
-pending &= ~BITMASK(4);
+pending &= ~BITMASK(4);delay(200);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT4FLIPPED!=============================");
-    Serial.println("===================================================================");
 
+/* blocking bit5
+pending &= ~BITMASK(5); /**/
 }if(pending & BITMASK(5)) {
-pending &= ~BITMASK(5);
+pending &= ~BITMASK(5);delay(200);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT5FLIPPED!=============================");
-    Serial.println("===================================================================");
 
+/* blocking bit6
+pending &= ~BITMASK(6); /**/
 }if(pending & BITMASK(6)) {
-pending &= ~BITMASK(6);
+pending &= ~BITMASK(6);delay(200);
     // run this
-    Serial.println("===================================================================");
     Serial.println("==========================BIT6FLIPPED!=============================");
-    Serial.println("===================================================================");
 
 }
 
