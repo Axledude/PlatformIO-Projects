@@ -11,42 +11,20 @@
 #include "uart.h"
 #include "stm32g071xx.h"
 
-void recievedFn(serial_t*);
-int transmittedFn(serial_t*);
-
 int main() {
 
 //=========================================//
     // Peripheral Asignments
         //GPIO
-    GPIOA->MODER |= GPIO_MODER_MODE0_0 | GPIO_MODER_MODE15_0 | ;
-        //Timer
+    // OUTPUTS PORT A:0,1,2,4
+    GPIOA->MODER |= GPIO_MODER_MODE0_0|GPIO_MODER_MODE1_0|GPIO_MODER_MODE2_0|GPIO_MODER_MODE4_0;
+    // INPUTS  PORT A:3
+    GPIOA->MODER |= GPIO_MODER_MODE3_0;
 
-        //ADC
+    // SET ALL OUTPUTS/INPUTS AS HIGH/LOW
+    GPIOA->ODR |= GPIO_ODR_OD0|GPIO_ODR_OD1|GPIO_ODR_OD2|GPIO_ODR_OD4;
+    GPIOA->IDR &= ~GPIO_IDR_ID0;
 
-        //DAC
-
-        //DMA
-
-        //UART
-    serial_t obj = {
-        .handle = USART1,
-        .rx_callback = recievedFn,
-        .tx_callback = transmittedFn,
-        .pin_tx  = NC,
-        .pin_rx  = NC,
-        .pin_rts = NC,
-        .pin_cts = NC,
-    };
-    uart_init(&obj, 11520, 0x10, NULL, NULL, NULL, NULL, NULL);
 //=========================================//
 
-}
-
-void recievedFn(serial_t* obj) {
-    // do something confirming byte RECIEVED comms
-}
-int transmittedFn(serial_t* obj) {
-    // do something confirming byte TRANSMIT comms
-    return 0;
 }
